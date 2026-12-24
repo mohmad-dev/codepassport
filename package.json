@@ -1,0 +1,63 @@
+{
+  "name": "@mohmad-dev/codepassport",
+  "version": "1.0.0",
+  "description": "Zero-dependency repository health, architecture, and trust passport generator (CLI, TypeScript API, SVG badge, and CI quality gate).",
+  "keywords": [
+    "codepassport",
+    "repository-health",
+    "onboarding",
+    "architecture",
+    "code-quality",
+    "cli",
+    "ci",
+    "github-actions",
+    "static-analysis",
+    "badge",
+    "typescript"
+  ],
+  "homepage": "https://github.com/mohmad-dev/codepassport",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mohmad-dev/codepassport.git"
+  },
+  "license": "MIT",
+  "author": "mohmad-dev <dev.moe.ahmed@gmail.com>",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "codepassport": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "action.yml"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean && tsup src/cli.ts --format esm",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm run test && npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.1.0"
+  }
+}
